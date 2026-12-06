@@ -58,3 +58,17 @@ export async function updateTaskById(
     return result.rows[0] ?? null;
     
 }
+export async function deleteTaskById(
+    userId: string,
+    taskId: string
+) :Promise<boolean>{ 
+    const result = await pool.query(
+        `
+        DELETE FROM support_tasks
+        WHERE id = $1 AND user_id = $2;
+        `,
+        [userId,taskId]
+    )
+    return (result.rowCount ?? 0) >0;
+    
+}
