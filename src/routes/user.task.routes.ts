@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middleware"
-import { createUserTask, getUserTaskById, getUserTasks, updateUserTaskById } from "../services/user.task.service"
+import { createUserTask, deleteUserTaskById, getUserTaskById, getUserTasks, updateUserTaskById } from "../services/user.task.service"
 
 
 
@@ -62,6 +62,20 @@ userTaskRouter.patch("/:taskId", async(req, res, next)=>{
             data: {
                 task
             }
+        })
+
+    } catch (error) {
+        next(error)
+    }
+    
+})
+userTaskRouter.delete("/:taskId", async(req, res, next)=>{
+    try {
+        await deleteUserTaskById(req.user!.userId,req.params.taskId)
+        
+        res.status(204).json({
+            success: true,
+            message: "task deleted successfully"
         })
 
     } catch (error) {

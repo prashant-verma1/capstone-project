@@ -1,5 +1,5 @@
 import { AppError } from "../errors/AppError";
-import { createTask, fetchTaskByIdAndUserId, fetchTaskByUserId, updateTaskById } from "../repositories/user.task.repository";
+import { createTask, deleteTaskById, fetchTaskByIdAndUserId, fetchTaskByUserId, updateTaskById } from "../repositories/user.task.repository";
 import { Task } from "../types/task";
 
 
@@ -47,6 +47,15 @@ export async function updateUserTaskById(
     }
     
     return updateTask;
+}
+export async function deleteUserTaskById(
+    userid: string,
+    taskId: string
+): Promise<void> {
+    const deleteTask = await deleteTaskById(userid, taskId);
+    if(!deleteTask){
+        throw new AppError(404,"This task is deleted")    
+    }
 }
 
    
